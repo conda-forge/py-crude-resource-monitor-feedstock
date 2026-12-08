@@ -1,6 +1,6 @@
 context:
   name: py-crude-resource-monitor
-  version: "0.4.0"
+  version: "0.4.1"
 
 package:
   name: ${{ name|lower }}
@@ -8,13 +8,10 @@ package:
 
 source:
   url: https://github.com/I-Al-Istannen/${{ name }}/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: a82cbc2842c34b322bd70beab12f1e866a8179c83263fa9e083c235d0aa317f8
-  patches:
-    - if: win
-      then: 0001-pnpm-bat.patch
+  sha256: c7d84cffadb418d505ef0a9734f779dc434f4fabf559a81d15a41b1483a3a154
 
 build:
-  number: 1
+  number: 0
 
 requirements:
   build:

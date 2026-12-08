@@ -27,6 +27,12 @@ then
 elif [[ "$target_platform" == linux* ]]
 then
     export RUSTFLAGS="-C link-arg=-Wl,-rpath-link,${PREFIX}/lib -L${PREFIX}/lib"
+    if [[ "$target_platform" == linux-ppc64le ]]
+    then
+        # rustc links with its bundled rust-lld, which can't handle the ppc64le
+        # relocations in ring's GCC-compiled objects; use GNU ld instead
+        export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-fuse-ld=bfd"
+    fi
     cargo auditable install --no-track --locked --root "$PREFIX" --path .
 else
     cargo auditable install --no-track --locked --root "$PREFIX" --path .

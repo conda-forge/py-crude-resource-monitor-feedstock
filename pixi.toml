@@ -5,7 +5,7 @@
 
 [workspace]
 name = "py-crude-resource-monitor-feedstock"
-version = "2026.11.6"  # conda-smithy version used to generate this file
+version = "2026.12.2"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/py-crude-resource-monitor-feedstock"
 authors = ["@conda-forge/py-crude-resource-monitor"]
 channels = ["conda-forge"]
